@@ -64,6 +64,10 @@ window.questionGame = function(questions, levelId) {
         startTime: Date.now(),
         hintUsed: false,
         hintText: '',
+        // Timer properties
+        timeLeft: 3600, // 60 minutes default
+        timerInterval: null,
+        isGameActive: false,
 
         get currentQuestion() {
             return this.questions[this.currentQuestionIndex];
@@ -75,6 +79,42 @@ window.questionGame = function(questions, levelId) {
 
         get isLastQuestion() {
             return this.currentQuestionIndex === this.questions.length - 1;
+        },
+
+        get formattedTime() {
+            const minutes = Math.floor(this.timeLeft / 60);
+            const seconds = this.timeLeft % 60;
+            return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        },
+
+        get isWarning() {
+            return this.timeLeft <= 300; // Warning when 5 minutes left
+        },
+
+        startTimer() {
+            if (this.timerInterval) return; // Already running
+            this.isGameActive = true;
+            this.timerInterval = setInterval(() => {
+                if (this.timeLeft > 0) {
+                    this.timeLeft--;
+                } else {
+                    this.stopTimer();
+                    this.endGame();
+                }
+            }, 1000);
+        },
+
+        stopTimer() {
+            if (this.timerInterval) {
+                clearInterval(this.timerInterval);
+                this.timerInterval = null;
+            }
+            this.isGameActive = false;
+        },
+
+        endGame() {
+            alert('Waktu habis! Permainan berakhir.');
+            window.location.href = `/game/play/${levelId}/result`;
         },
 
         selectAnswer(answerId) {

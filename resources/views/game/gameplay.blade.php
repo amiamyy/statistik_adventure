@@ -3,7 +3,7 @@
 @section('title', 'Gameplay - ' . $level->title)
 
 @section('content')
-<div class="min-h-screen bg-gray-100 py-8" x-data="questionGame(@js($questions), '{{ $level->slug }}')">
+<div class="min-h-screen bg-gray-100 py-8" x-data="questionGame(@js($questions), '{{ $level->slug }}')" @alpine:init="startTimer()">
     <div class="max-w-4xl mx-auto px-4">
         <!-- Header Stats -->
         <div class="card mb-6">
@@ -138,9 +138,23 @@
 
 @push('scripts')
 <script>
-    // Auto-start timer
+    // Wait for Alpine to be ready and start the game
     document.addEventListener('alpine:init', () => {
-        // Timer will be controlled by Alpine.js component
+        // Get the Alpine component and start the timer
+        const gameElement = document.querySelector('[x-data*="questionGame"]');
+        if (gameElement && gameElement.__x) {
+            gameElement.__x.$data.startTimer();
+        }
+    });
+
+    // Fallback: Start timer on DOMContentLoaded if Alpine init hasn't fired yet
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            const gameElement = document.querySelector('[x-data*="questionGame"]');
+            if (gameElement && gameElement.__x && !gameElement.__x.$data.isGameActive) {
+                gameElement.__x.$data.startTimer();
+            }
+        }, 100);
     });
 </script>
 @endpush
