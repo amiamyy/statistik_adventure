@@ -82,4 +82,4 @@
     </div>
 </body>
 </html>
-<?php /**PATH E:\MAGANG\statistik_adventure\statistik_adventure-main\resources\views/welcome.blade.php ENDPATH**/ ?>
+<?php /**PATH /home/mchyns/Documents/simantis/statistik_adventure/resources/views/welcome.blade.php ENDPATH**/ ?>

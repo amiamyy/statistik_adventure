@@ -3,8 +3,6 @@ import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
-Alpine.start();
-
 // Game Timer Component
 window.gameTimer = function(duration, onTimeUp) {
     return {
@@ -51,9 +49,11 @@ window.gameTimer = function(duration, onTimeUp) {
 };
 
 // Question Component
-window.questionGame = function(questions, levelId) {
+window.questionGame = function(questions, levelSlug) {
     return {
-        questions: questions,
+        // Initialize all properties with default values first
+        questions: Array.isArray(questions) ? questions : [],
+        levelSlug: levelSlug || '',
         currentQuestionIndex: 0,
         selectedAnswer: null,
         isSubmitting: false,
@@ -64,20 +64,25 @@ window.questionGame = function(questions, levelId) {
         startTime: Date.now(),
         hintUsed: false,
         hintText: '',
-        // Timer properties
-        timeLeft: 3600, // 60 minutes default
+        timeLeft: 3600,
         timerInterval: null,
         isGameActive: false,
-
+        
+        // Computed properties as methods that can be called safely
         get currentQuestion() {
-            return this.questions[this.currentQuestionIndex];
+            if (!this.questions || this.questions.length === 0) {
+                return null;
+            }
+            return this.questions[this.currentQuestionIndex] || null;
         },
 
         get progress() {
+            if (!this.questions || this.questions.length === 0) return 0;
             return ((this.currentQuestionIndex / this.questions.length) * 100).toFixed(0);
         },
 
         get isLastQuestion() {
+            if (!this.questions || this.questions.length === 0) return true;
             return this.currentQuestionIndex === this.questions.length - 1;
         },
 
@@ -88,7 +93,22 @@ window.questionGame = function(questions, levelId) {
         },
 
         get isWarning() {
-            return this.timeLeft <= 300; // Warning when 5 minutes left
+            return this.timeLeft <= 300;
+        },
+
+        init() {
+            console.log('=== Game Initialized ===');
+            console.log('Questions count:', this.questions?.length || 0);
+            console.log('Questions data:', this.questions);
+            console.log('Level slug:', this.levelSlug);
+            console.log('Current question index:', this.currentQuestionIndex);
+            console.log('Current question:', this.currentQuestion);
+            
+            if (!this.questions || this.questions.length === 0) {
+                console.error('ERROR: No questions found!');
+            } else {
+                console.log('First question:', this.questions[0]);
+            }
         },
 
         startTimer() {
@@ -114,7 +134,7 @@ window.questionGame = function(questions, levelId) {
 
         endGame() {
             alert('Waktu habis! Permainan berakhir.');
-            window.location.href = `/game/play/${levelId}/result`;
+            window.location.href = `/game/play/${this.levelSlug}/result`;
         },
 
         selectAnswer(answerId) {
@@ -130,7 +150,7 @@ window.questionGame = function(questions, levelId) {
             const timeTaken = Math.floor((Date.now() - this.startTime) / 1000);
 
             try {
-                const response = await fetch(`/game/play/${levelId}/submit`, {
+                const response = await fetch(`/game/play/${this.levelSlug}/submit`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -164,7 +184,7 @@ window.questionGame = function(questions, levelId) {
         nextQuestion() {
             if (this.isLastQuestion) {
                 // Redirect to result page
-                window.location.href = `/game/play/${levelId}/result`;
+                window.location.href = `/game/play/${this.levelSlug}/result`;
             } else {
                 this.currentQuestionIndex++;
                 this.selectedAnswer = null;
@@ -181,7 +201,7 @@ window.questionGame = function(questions, levelId) {
             if (this.hintUsed || this.showResult) return;
 
             try {
-                const response = await fetch(`/game/play/${levelId}/hint`, {
+                const response = await fetch(`/game/play/${this.levelSlug}/hint`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -266,3 +286,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 5000);
     });
 });
+
+// Start Alpine.js AFTER all components are defined
+Alpine.start();

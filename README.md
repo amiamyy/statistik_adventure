@@ -11,12 +11,14 @@ Game Edukasi Statistik berbasis web untuk meningkatkan literasi statistik di kal
 👉 **BACA:** [`MULAI_DARI_SINI.md`](MULAI_DARI_SINI.md) - Panduan lengkap untuk memulai
 
 **Dokumen penting lainnya:**
+
 - 🔴 [`SOLUSI_ARTISAN_NOT_FOUND.md`](SOLUSI_ARTISAN_NOT_FOUND.md) - Solusi error artisan
 - 🔴 [`SETUP_DARI_NOL.md`](SETUP_DARI_NOL.md) - Setup dari awal step-by-step
 - 🟡 [`TROUBLESHOOTING_CHECKLIST.md`](TROUBLESHOOTING_CHECKLIST.md) - Solusi error umum
 - 🟢 [`INSTALLATION_GUIDE.md`](INSTALLATION_GUIDE.md) - Panduan instalasi lengkap
 
 **Quick Start (5 menit):**
+
 ```bash
 composer create-project laravel/laravel statistik-adventure-new
 # Copy file custom dari folder ini
@@ -154,10 +156,12 @@ Akses aplikasi di: `http://localhost:8000`
 ## 👤 Default Login
 
 ### Admin
+
 - Email: `admin@statistik.go.id`
 - Password: `admin123`
 
 ### User
+
 - Email: `user@example.com`
 - Password: `user123`
 
@@ -231,6 +235,7 @@ statistik-adventure/
 ## 📱 Responsive Design
 
 Aplikasi dioptimalkan untuk:
+
 - 🖥️ Desktop (1024px+)
 - 📱 Tablet (768px - 1023px)
 - 📱 Mobile (< 768px)
@@ -288,6 +293,7 @@ Dikembangkan untuk **Badan Pusat Statistik (BPS)** Indonesia.
 ## 📞 Support
 
 Untuk pertanyaan dan dukungan:
+
 - Email: support@statistik.go.id
 - Website: https://statistik.go.id
 

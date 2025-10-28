@@ -99,4 +99,4 @@
     <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>
-<?php /**PATH E:\MAGANG\statistik_adventure\statistik_adventure-main\resources\views/layouts/admin.blade.php ENDPATH**/ ?>
+<?php /**PATH /home/mchyns/Documents/simantis/statistik_adventure/resources/views/layouts/admin.blade.php ENDPATH**/ ?>

@@ -29,9 +29,29 @@ class GameplayController extends Controller
         // Start game session
         $gameData = $this->gameService->startLevel($user, $level);
 
+        // Make sure questions data includes all necessary fields
+        $questions = $gameData['questions']->map(function($question) {
+            return [
+                'id' => $question->id,
+                'question_text' => $question->question_text,
+                'difficulty' => $question->difficulty,
+                'score' => $question->score,
+                'hint_text' => $question->hint_text,
+                'hint_cost' => $question->hint_cost,
+                'explanation' => $question->explanation,
+                'answers' => $question->answers->map(function($answer) {
+                    return [
+                        'id' => $answer->id,
+                        'option_text' => $answer->option_text,
+                        'is_correct' => $answer->is_correct,
+                    ];
+                })->values()->toArray()
+            ];
+        })->values()->toArray();
+
         return view('game.gameplay', [
             'level' => $level,
-            'questions' => $gameData['questions'],
+            'questions' => $questions,
             'totalQuestions' => $gameData['total_questions'],
             'user' => $user,
         ]);

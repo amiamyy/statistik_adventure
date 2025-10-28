@@ -32,4 +32,4 @@
         </div>
     </body>
 </html>
-<?php /**PATH E:\MAGANG\statistik_adventure\statistik_adventure-main\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions/views/minimal.blade.php ENDPATH**/ ?>
+<?php /**PATH /home/mchyns/Documents/simantis/statistik_adventure/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/views/minimal.blade.php ENDPATH**/ ?>

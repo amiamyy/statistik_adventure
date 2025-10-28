@@ -149,4 +149,4 @@
     <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>
-<?php /**PATH E:\MAGANG\statistik_adventure\statistik_adventure-main\resources\views/layouts/app.blade.php ENDPATH**/ ?>
+<?php /**PATH /home/mchyns/Documents/simantis/statistik_adventure/resources/views/layouts/app.blade.php ENDPATH**/ ?>
